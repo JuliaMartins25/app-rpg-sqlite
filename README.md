@@ -1,29 +1,27 @@
-# Melhorias de Usabilidade e Visuais
+## Alterações feitas no projeto:
 
-## 1. Modal de Confirmação ao Adicionar Personagem
-- **O que foi feito:**
-  - Ao tentar adicionar um novo personagem, um modal de confirmação é exibido antes de efetivar a inclusão.
-- **Por que foi feito:**
-  - Para evitar adições acidentais e dar mais controle ao usuário.
-- **Valor para o app:**
-  - Melhora a experiência e reduz erros de cadastro.
+## 1 Tema visual:
 
-## 2. Filtro de Personagens
-- **O que foi feito:**
-  - Foram adicionados botões para filtrar a lista: mostrar todos, apenas recrutados ou apenas disponíveis.
-- **Por que foi feito:**
-  - Para facilitar a visualização e organização dos personagens conforme o interesse do usuário.
-- **Valor para o app:**
-  - Usuário encontra rapidamente o que deseja, tornando o app mais prático.
+O fundo da página, que antes era um tom escuro , foi alterado para um rosa claro .
 
-## 3. Animação ao Adicionar/Remover Personagem
-- **O que foi feito:**
-  - Foi implementada animação suave ao adicionar ou remover personagens usando `LayoutAnimation`.
-- **Por que foi feito:**
-  - Para deixar as transições visuais mais agradáveis e modernas.
-- **Valor para o app:**
-  - A experiência fica mais fluida e profissional, aumentando a satisfação do usuário.
+A cor dos títulos, que antes era dourado , passou a ser rosa escuro .
 
----
+O subtítulo, que antes era vermelho , foi trocado por um vinho/rosa forte .
 
-Essas melhorias tornam o app mais intuitivo, bonito e fácil de usar!
+Os inputs, que antes tinham fundo bege  e borda vermelha, agora estão brancos com borda rosa suave .
+
+Os botões, que antes eram vermelhos  com borda dourada , foram alterados para rosa vibrante  com borda rosa escuro .
+
+## 2 Componente Header, addcharacterform e caracterCard:
+
+No App.js, o título e subtítulo fixos que estavam direto no código foram removidos.
+
+Foi criado um novo componente chamado Header.js para centralizar a lógica e o estilo do cabeçalho.
+
+Esse Header recebe title e subtitle como propriedades, e aplica a fonte Bebas Neue carregada pelo expo-google-fonts.
+
+
+
+## 3 Fonte personalizada:
+
+A fonte BebasNeue_400Regular foi aplicada no título principal do Header, deixando o visual mais estilizado.
