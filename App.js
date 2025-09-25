@@ -1,14 +1,38 @@
 import React, { useState } from "react";
-import { SafeAreaView, FlatList, StyleSheet, Alert, View, Button, LayoutAnimation, Platform, UIManager, Text } from "react-native";
-import { Snackbar, Provider as PaperProvider } from "react-native-paper";
+import {
+  SafeAreaView,
+  FlatList,
+  StyleSheet,
+  View,
+  Button,
+  LayoutAnimation,
+  Platform,
+  UIManager,
+  Text,
+} from "react-native";
+import { Snackbar, Provider as PaperProvider, MD3LightTheme } from "react-native-paper";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Header from "./src/components/Header";
 import AddCharacterForm from "./src/components/AddCharacterForm";
 import CharacterCard from "./src/components/CharacterCard";
 
-if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
+if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
+
+
+const pinkTheme = {
+  ...MD3LightTheme,
+  colors: {
+    ...MD3LightTheme.colors,
+    primary: "#e91e63",
+    secondary: "#f8bbd0",
+    background: "#fff0f6",
+    surface: "#ffe6f0",
+    onSurface: "#880e4f",
+    error: "#ad1457",
+  },
+};
 
 export default function App() {
   const [characters, setCharacters] = useState([]);
@@ -20,7 +44,7 @@ export default function App() {
   const [formError, setFormError] = useState("");
   const [snackbarVisible, setSnackbarVisible] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState("all");
   const [addModalVisible, setAddModalVisible] = useState(false);
   const [removeModal, setRemoveModal] = useState({ visible: false, character: null });
 
@@ -33,7 +57,9 @@ export default function App() {
       return currentChar;
     });
     setCharacters(updatedCharacters);
-    showSnackbar(`${character.name} foi ${character.recruited ? "dispensado" : "recrutado"}!`);
+    showSnackbar(
+      `${character.name} foi ${character.recruited ? "dispensado" : "recrutado"}!`
+    );
   }
 
   function addCharacter() {
@@ -55,7 +81,7 @@ export default function App() {
       classe,
       elemento,
       nex,
-      recruited: 0
+      recruited: 0,
     };
     setCharacters([...characters, newChar]);
     setNewCharacter("");
@@ -85,21 +111,35 @@ export default function App() {
   }
 
   function getFilteredCharacters() {
-    if (filter === 'recruited') return characters.filter(c => c.recruited);
-    if (filter === 'available') return characters.filter(c => !c.recruited);
+    if (filter === "recruited") return characters.filter((c) => c.recruited);
+    if (filter === "available") return characters.filter((c) => !c.recruited);
     return characters;
   }
 
   return (
     <SafeAreaProvider>
-      <PaperProvider>
+      <PaperProvider theme={pinkTheme}>
         <SafeAreaView style={styles.container}>
-          <Header title="Minha Party RPG" subtitle="Recrutado | Disponível | Segure para remover" />
+          <Header title="🌸 Minha Coleção" subtitle="Adicione e organize seus favoritos" />
+
           <View style={styles.filterRow}>
-            <Button title="Todos" onPress={() => setFilter('all')} color={filter==='all'? '#d32f2f': '#222'} />
-            <Button title="Recrutados" onPress={() => setFilter('recruited')} color={filter==='recruited'? '#d32f2f': '#222'} />
-            <Button title="Disponíveis" onPress={() => setFilter('available')} color={filter==='available'? '#d32f2f': '#222'} />
+            <Button
+              title="Todos"
+              onPress={() => setFilter("all")}
+              color={filter === "all" ? "#e91e63" : "#880e4f"}
+            />
+            <Button
+              title="Favoritos"
+              onPress={() => setFilter("recruited")}
+              color={filter === "recruited" ? "#e91e63" : "#880e4f"}
+            />
+            <Button
+              title="Outros"
+              onPress={() => setFilter("available")}
+              color={filter === "available" ? "#e91e63" : "#880e4f"}
+            />
           </View>
+
           <AddCharacterForm
             newCharacter={newCharacter}
             setNewCharacter={setNewCharacter}
@@ -114,6 +154,7 @@ export default function App() {
             addCharacter={addCharacter}
             error={formError}
           />
+
           <FlatList
             data={getFilteredCharacters()}
             keyExtractor={(item) => String(item.id)}
@@ -127,34 +168,41 @@ export default function App() {
             style={styles.list}
             contentContainerStyle={{ gap: 18, paddingBottom: 40 }}
           />
+
           <Snackbar
             visible={snackbarVisible}
             onDismiss={() => setSnackbarVisible(false)}
             duration={3000}
-            style={{ backgroundColor: '#d32f2f' }}
+            style={{ backgroundColor: "#e91e63" }}
           >
             {snackbarMessage}
           </Snackbar>
+
           {addModalVisible && (
             <View style={styles.modalOverlay}>
               <View style={styles.modalBox}>
-                <Text style={{ fontSize: 20, marginBottom: 10, color: '#d32f2f', fontWeight: 'bold' }}>Adicionar personagem?</Text>
-                <Text style={{ marginBottom: 20, color: '#fff' }}>{newCharacter}</Text>
-                <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 10 }}>
-                  <Button title="Cancelar" onPress={() => setAddModalVisible(false)} color="#888" />
-                  <Button title="Adicionar" onPress={confirmAddCharacter} color="#d32f2f" />
+                <Text style={styles.modalTitle}>Adicionar item?</Text>
+                <Text style={styles.modalText}>{newCharacter}</Text>
+                <View style={styles.modalButtons}>
+                  <Button title="Cancelar" onPress={() => setAddModalVisible(false)} color="#999" />
+                  <Button title="Adicionar" onPress={confirmAddCharacter} color="#e91e63" />
                 </View>
               </View>
             </View>
           )}
+
           {removeModal.visible && (
             <View style={styles.modalOverlay}>
               <View style={styles.modalBox}>
-                <Text style={{ fontSize: 20, marginBottom: 10, color: '#d32f2f', fontWeight: 'bold' }}>Deseja mesmo remover esse personagem?</Text>
-                <Text style={{ marginBottom: 20, color: '#fff' }}>{removeModal.character?.name}</Text>
-                <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 10 }}>
-                  <Button title="Cancelar" onPress={() => setRemoveModal({ visible: false, character: null })} color="#888" />
-                  <Button title="Remover" onPress={confirmRemoveCharacter} color="#d32f2f" />
+                <Text style={styles.modalTitle}>Deseja remover?</Text>
+                <Text style={styles.modalText}>{removeModal.character?.name}</Text>
+                <View style={styles.modalButtons}>
+                  <Button
+                    title="Cancelar"
+                    onPress={() => setRemoveModal({ visible: false, character: null })}
+                    color="#999"
+                  />
+                  <Button title="Remover" onPress={confirmRemoveCharacter} color="#e91e63" />
                 </View>
               </View>
             </View>
@@ -168,35 +216,55 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: "#fff0f6",
     padding: 20,
   },
   list: {
     flex: 1,
   },
   filterRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
+    flexDirection: "row",
+    justifyContent: "center",
     gap: 12,
     marginBottom: 18,
   },
   modalOverlay: {
-    position: 'absolute',
-    top: 0, left: 0, right: 0, bottom: 0,
-    backgroundColor: 'rgba(0,0,0,0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: "rgba(0,0,0,0.6)",
+    justifyContent: "center",
+    alignItems: "center",
     zIndex: 10,
   },
   modalBox: {
-    backgroundColor: '#1a1a1a',
+    backgroundColor: "#ffe6f0",
     borderRadius: 16,
     padding: 28,
     minWidth: 270,
     elevation: 8,
-    shadowColor: '#d32f2f',
+    shadowColor: "#e91e63",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.4,
     shadowRadius: 10,
+  },
+  modalTitle: {
+    fontSize: 20,
+    marginBottom: 10,
+    color: "#e91e63",
+    fontWeight: "bold",
+    textAlign: "center",
+  },
+  modalText: {
+    marginBottom: 20,
+    color: "#880e4f",
+    textAlign: "center",
+  },
+  modalButtons: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    gap: 10,
   },
 });
